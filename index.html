@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gatemark: know before you ship your AI change</title>
+<meta name="description" content="Gatemark replays real customer conversations through your old and new AI agent versions, and tells you whether a change made things worse.">
+<style>
+  :root { --ink:#111827; --muted:#4b5563; --line:#e5e7eb; --bg:#ffffff; --accent:#1d4ed8; --soft:#f5f7fb; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color:var(--ink); background:var(--bg); line-height:1.6; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 20px; }
+  header { padding: 22px 0; border-bottom: 1px solid var(--line); }
+  .brand { font-weight: 700; font-size: 18px; letter-spacing: -0.01em; }
+  .hero { padding: 64px 0 40px; }
+  h1 { font-size: 40px; line-height: 1.15; margin: 0 0 16px; letter-spacing: -0.02em; }
+  .lede { font-size: 19px; color: var(--muted); margin: 0 0 28px; }
+  h2 { font-size: 22px; margin: 44px 0 12px; }
+  p, li { font-size: 16px; }
+  .cta { background: var(--soft); border: 1px solid var(--line); border-radius: 12px; padding: 24px; }
+  .cta h3 { margin: 0 0 6px; font-size: 18px; }
+  .cta p { margin: 0 0 16px; color: var(--muted); font-size: 15px; }
+  form { display: grid; gap: 10px; }
+  input, select { font: inherit; padding: 11px 12px; border: 1px solid #cbd5e1; border-radius: 8px; width: 100%; background: #fff; }
+  button { font: inherit; font-weight: 600; padding: 12px 18px; border: 0; border-radius: 8px; background: var(--accent); color: #fff; cursor: pointer; }
+  button:hover { filter: brightness(0.95); }
+  .fine { font-size: 13px; color: var(--muted); }
+  .secondary { margin-top: 14px; display:flex; gap:10px; align-items:center; flex-wrap: wrap; }
+  .ghost { background: #fff; color: var(--ink); border: 1px solid #cbd5e1; }
+  .note { display:none; margin-top:12px; padding:12px 14px; border-radius:8px; background:#ecfdf5; color:#065f46; font-size:15px; }
+  .modal { display:none; position:fixed; inset:0; background:rgba(17,24,39,.5); align-items:center; justify-content:center; padding:20px; }
+  .modal .box { background:#fff; max-width:440px; width:100%; border-radius:12px; padding:24px; }
+  .steps { display:grid; gap:14px; padding:0; list-style:none; counter-reset: s; }
+  .steps li { padding: 16px; border:1px solid var(--line); border-radius:10px; }
+  .steps li b { display:block; margin-bottom:2px; }
+  footer { margin-top: 64px; padding: 24px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+  @media (max-width: 600px) { h1 { font-size: 30px; } .hero { padding: 40px 0 28px; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap"><span class="brand">Gatemark</span></div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <h1>Know whether your AI change made things worse, before customers find out.</h1>
+    <p class="lede">Gatemark replays your recent real conversations through the old and new versions of your AI agent. It tells you whether a change is safe to ship, needs investigating, or should be held, with the evidence behind it.</p>
+
+    <div class="cta" id="signup">
+      <h3>Get early access</h3>
+      <p>We are onboarding a small group of design partners. Tell us a little about your team and we will be in touch when a place opens.</p>
+      <form id="signupForm" novalidate>
+        <input type="email" name="email" id="email" placeholder="Work email" required autocomplete="email">
+        <input type="text" name="name" placeholder="Your name (optional)" autocomplete="name">
+        <input type="text" name="company" placeholder="Company (optional)" autocomplete="organization">
+        <select name="role" aria-label="Your role">
+          <option value="">Your role (optional)</option>
+          <option>Engineering leader (VP, Head, Director)</option>
+          <option>CEO / co-founder</option>
+          <option>Engineer or ML / AI engineer</option>
+          <option>Product or operations</option>
+          <option>Other</option>
+        </select>
+        <select name="sector" aria-label="Industry">
+          <option value="">Industry (optional)</option>
+          <option>Pharma / biotech</option>
+          <option>Finance / insurance</option>
+          <option>Healthcare</option>
+          <option>Legal / compliance</option>
+          <option>Logistics / government / other</option>
+        </select>
+        <select name="ship" aria-label="How do you release AI changes today?">
+          <option value="">How do you release AI changes today? (optional)</option>
+          <option>We do not have a formal check</option>
+          <option>Manual review of sample conversations</option>
+          <option>Offline evals, not tied to live traffic</option>
+          <option>Something else</option>
+        </select>
+        <button type="submit">Request early access</button>
+        <p class="fine">We will only use your email to contact you about Gatemark. No spam. You can ask us to delete it at any time.</p>
+      </form>
+      <div class="note" id="thanks">Thanks, you are on the list. We will be in touch when the first design-partner places open.</div>
+      <div class="secondary">
+        <button type="button" class="ghost" id="fakeSample">See a sample report</button>
+        <button type="button" class="ghost" id="fakeDemo">Book a 20-minute demo</button>
+      </div>
+    </div>
+
+    <p class="fine" id="errorMsg" style="color:#b91c1c; display:none;">Please enter a valid email address.</p>
+  </section>
+
+  <section>
+    <h2>How it works</h2>
+    <ol class="steps">
+      <li><b>1. Export</b>Export a month of conversations, tool calls and outcomes, with the version that handled each one, as a set of JSON files.</li>
+      <li><b>2. Replay</b>Gatemark replays the same conversations through the old and new versions. The check runs in your own cloud, so customer data and model keys stay with you.</li>
+      <li><b>3. Judge</b>Each difference is rated better, the same, or worse.</li>
+      <li><b>4. Decide</b>You get SHIP, INVESTIGATE or HOLD, with the evidence and the request types behind it.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>What Gatemark is not</h2>
+    <ul>
+      <li>It does not simulate customers. It only replays conversations you have recorded.</li>
+      <li>SHIP does not mean a change is safe in production. It means the change did not look worse on past conversations.</li>
+      <li>It does not connect live to your tools in this version. You export the data.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Built for teams that ship AI to customers</h2>
+    <p>If your AI agent answers customers, makes decisions on their behalf, or handles sensitive requests, a bad prompt or model change can cost you more than a slow release. Gatemark gives your release process a gate with evidence behind it.</p>
+  </section>
+
+</main>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="box">
+    <h3 id="modalTitle" style="margin-top:0">Not available yet</h3>
+    <p id="modalText">This is an early test. The sample report and demo booking are not live yet. If you want to see them first, leave your email above and we will send them to you when they are ready.</p>
+    <button type="button" id="modalClose">OK</button>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <p>Gatemark. Questions? Email <a href="mailto:hello@gatemark.ai">hello@gatemark.ai</a>.</p>
+  </div>
+</footer>
+
+<script>
+  // ---- CONFIG ----------------------------------------------------------
+  // Paste the Web App URL from Google Apps Script (see README) here.
+  const SIGNUP_ENDPOINT = "https://script.google.com/macros/s/AKfycbyvO2uLKgw7gICwHQJWySU9PdB_Li44Lfwuhp_vAhGxTB_ZdNtUJb2hEM93Y3YVgEfL/exec";
+  // ----------------------------------------------------------------------
+
+  const SOURCE = new URLSearchParams(location.search).get("utm_source") || "direct";
+  const EVENT_KEY = "gatemark_fakedoor_events";
+
+  // Lightweight local event log for the fake-door clicks (no third-party tracking).
+  function logEvent(name) {
+    try {
+      const events = JSON.parse(localStorage.getItem(EVENT_KEY) || "[]");
+      events.push({ name, at: new Date().toISOString() });
+      localStorage.setItem(EVENT_KEY, JSON.stringify(events));
+    } catch (e) { /* storage unavailable: ignore */ }
+    // Also send to the sheet so counts are visible server-side.
+    if (SIGNUP_ENDPOINT.includes("REPLACE_") === false) {
+      fetch(SIGNUP_ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ type: "event", event: name, source: SOURCE, page: location.pathname })
+      }).catch(() => {});
+    }
+  }
+
+  function showModal(title, text) {
+    document.getElementById("modalTitle").textContent = title;
+    document.getElementById("modalText").textContent = text;
+    document.getElementById("modal").style.display = "flex";
+  }
+  document.getElementById("modalClose").addEventListener("click", () => {
+    document.getElementById("modal").style.display = "none";
+  });
+
+  document.getElementById("fakeSample").addEventListener("click", () => {
+    logEvent("click_sample_report");
+    showModal("Sample report: coming soon", "The sample report is not built yet. Leave your email above and we will send it to you when it is ready.");
+  });
+  document.getElementById("fakeDemo").addEventListener("click", () => {
+    logEvent("click_book_demo");
+    showModal("Demo booking: not open yet", "We are not booking demos yet. Leave your email above to get early access, and we will reach out to schedule a call.");
+  });
+
+  const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+  document.getElementById("signupForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const form = e.target;
+    const email = form.email.value.trim();
+    const err = document.getElementById("errorMsg");
+    if (!EMAIL_RE.test(email)) { err.style.display = "block"; return; }
+    err.style.display = "none";
+
+    const payload = {
+      type: "signup",
+      email,
+      name: form.name.value.trim(),
+      company: form.company.value.trim(),
+      role: form.role.value,
+      sector: form.sector.value,
+      ship: form.ship.value,
+      source: SOURCE,
+      page: location.pathname,
+      submittedAt: new Date().toISOString()
+    };
+
+    const btn = form.querySelector("button[type=submit]");
+    btn.disabled = true; btn.textContent = "Sending...";
+    try {
+      if (!SIGNUP_ENDPOINT.includes("REPLACE_")) {
+        await fetch(SIGNUP_ENDPOINT, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+      }
+      form.style.display = "none";
+      document.getElementById("thanks").style.display = "block";
+    } catch (e2) {
+      btn.disabled = false; btn.textContent = "Request early access";
+      alert("Something went wrong. Please try again, or email hello@gatemark.ai.");
+    }
+  });
+</script>
+</body>
+</html>
