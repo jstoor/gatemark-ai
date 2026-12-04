@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Gatemark: know before you ship your AI change</title>
-<meta name="description" content="Gatemark replays real customer conversations through the old and new versions of your AI agent, and tells you whether a change is safe to ship.">
+<meta name="description" content="Gatemark tests AI changes on your real data and tells you whether a change is safe to ship.">
 <style>
   :root {
     --bg: #ffffff;
@@ -140,9 +140,10 @@
 <main>
 
   <header class="hero wrap">
-    <p class="eyebrow">For teams shipping AI to customers</p>
+    <p class="eyebrow">For engineering teams running customer-facing AI</p>
     <h1>Know if your AI change made things worse. Before customers do.</h1>
-    <p class="lede">Gatemark replays your real conversations through the old and new versions of your agent, then tells you whether to ship, investigate, or hold.</p>
+    <p class="lede">Gatemark tests an AI change on a spectrum of your data, judges what it does, and tells you whether to ship, investigate, or hold.</p>
+    <p class="lede">A model swap, prompt rewrite or tool change can pass every test and still give customers the wrong answer. Averages hide that damage, and customers feel it first.</p>
 
     <div class="signup" id="signup">
       <h2>Get early access</h2>
@@ -175,7 +176,7 @@
             <select name="ship" aria-label="How you check AI changes today">
               <option value="">How do you check AI changes today?</option>
               <option>We do not have a formal check</option>
-              <option>Manual review of sample conversations</option>
+              <option>Manual review of sample data</option>
               <option>Offline evals, not tied to live traffic</option>
               <option>Something else</option>
             </select>
@@ -202,27 +203,27 @@
   <section class="block alt">
     <div class="wrap">
       <h2 class="section reveal">How it works.</h2>
-      <p class="sub reveal">Four steps, run on your own data, in your own cloud.</p>
+      <p class="sub reveal">Four steps. You stay in control of your data.</p>
       <div class="steps">
         <div class="step reveal">
           <div class="n">01</div>
           <h3>Export</h3>
-          <p>Export a month of conversations, tool calls and outcomes, tagged with the version that handled each one.</p>
+          <p>We agree with your security policies what data to share, tagged by version. You decide what goes in.</p>
         </div>
         <div class="step reveal">
           <div class="n">02</div>
           <h3>Replay</h3>
-          <p>Gatemark runs the same conversations through the old and new versions. Customer data and model keys stay with you.</p>
+          <p>We run the same data through both versions, in a setup agreed with your security team. Your data stays under your control.</p>
         </div>
         <div class="step reveal">
           <div class="n">03</div>
           <h3>Judge</h3>
-          <p>Each difference is rated better, the same, or worse.</p>
+          <p>Each difference is rated better, the same, or worse, based on how the customer side of past data turned out.</p>
         </div>
         <div class="step reveal">
           <div class="n">04</div>
           <h3>Decide</h3>
-          <p>You get SHIP, INVESTIGATE or HOLD, with the evidence and the request types behind it.</p>
+          <p>You get SHIP, INVESTIGATE or HOLD, with the evidence behind it.</p>
         </div>
       </div>
     </div>
@@ -231,19 +232,19 @@
   <section class="block">
     <div class="wrap">
       <h2 class="section reveal">Clear about what it is not.</h2>
-      <p class="sub reveal">Gatemark gives you evidence from past conversations. It does not make promises about production.</p>
+      <p class="sub reveal">Gatemark gives you evidence from past data. It does not make promises about production.</p>
       <div class="limits">
         <div class="limit reveal">
           <h3>No simulated customers</h3>
-          <p>Replays use only conversations you have recorded.</p>
+          <p>Replays use only data you have recorded.</p>
         </div>
         <div class="limit reveal">
           <h3>SHIP is not a guarantee</h3>
-          <p>It means the change did not look worse on past conversations.</p>
+          <p>It means the change did not look worse on past data.</p>
         </div>
         <div class="limit reveal">
-          <h3>Export, not live</h3>
-          <p>This version does not connect live to your tools. You export the data, and checks run on a fixed snapshot.</p>
+          <h3>Fixed snapshots, not a live feed</h3>
+          <p>Each check runs on a set of data agreed with you, not a live feed from your systems.</p>
         </div>
       </div>
     </div>
