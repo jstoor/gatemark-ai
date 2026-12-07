@@ -10,6 +10,7 @@
     --bg: #ffffff;
     --bg-alt: #f5f5f7;
     --ink: #1d1d1f;
+    --ink-soft: #424245;
     --muted: #6e6e73;
     --line: #d2d2d7;
     --accent: #0071e3;
@@ -20,7 +21,7 @@
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --bg: #000000; --bg-alt: #161617; --ink: #f5f5f7; --muted: #a1a1a6; --line: #424245; --card: #1d1d1f;
+      --bg: #000000; --bg-alt: #161617; --ink: #f5f5f7; --ink-soft: #d2d2d7; --muted: #a1a1a6; --line: #424245; --card: #1d1d1f;
     }
   }
   * { box-sizing: border-box; }
@@ -57,6 +58,14 @@
   line-height: 1.35;
   font-weight: 400;
 }
+  .problem {
+    font-size: clamp(15px, 1.7vw, 17px);
+    color: var(--ink-soft);
+    max-width: 42ch;
+    margin: -12px auto 40px;
+    line-height: 1.45;
+    font-weight: 500;
+  }
 
   /* Buttons */
   .btn {
@@ -150,7 +159,7 @@
     <p class="eyebrow">For engineering teams running customer-facing AI</p>
     <h1>Know if your AI change made things worse. Before customers do.</h1>
     <p class="lede">Gatemark tests an AI change on a spectrum of your data, judges what it does, and tells you whether to ship, investigate, or hold.</p>
-    <p class="lede">A model swap, prompt rewrite or tool change can pass every test and still give customers the wrong answer. Averages hide that damage, and customers feel it first.</p>
+    <p class="problem">You can roll back an AI release, but you can't roll back a customer's experience.</p>
 
     <div class="signup" id="signup">
       <h2>Get early access</h2>
